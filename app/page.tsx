@@ -1,68 +1,150 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const PLANS = [
+  {
+    name: "Personal Free Plan",
+    price: "Free",
+    note: "Ad-supported • Google Play",
+    features: [
+      "Unlimited personal wallets & categories",
+      "CSV export & passcode lock",
+      "Custom filters (Daily, Weekly, Monthly, Quarterly, Yearly)",
+      "Calendar View, Insights with graphs, Budgets, savings targets & debt reminders",
+      "1 Recurring Expenditure",
+    ],
+  },
+  {
+    name: "Household Pro",
+    price: "Ksh 2,999",
+    note: "Pay Once, Unlock Forever • Google Play",
+    features: [
+      "Everything in Personal Free Plan, with No Ads",
+      "Unlimited recurring transactions",
+      "M-Pesa & bank SMS prompt parser",
+      "Biometric unlock",
+      "My, Spouse & Shared Wallet sync with attribution & offline queue",
+      "Household assets management & automated Google Drive / JSON snapshots",
+    ],
+  },
+  {
+    name: "Micro-Biz",
+    price: "Ksh 3,999",
+    note: "Pay Once, Unlock Forever • Google Play",
+    features: [
+      "Everything in Personal Free & Household Pro",
+      "Work vs. family account separation",
+      "Multi-wallet reconciliation & search",
+      "Priority Kenya support",
+    ],
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-white text-slate-900">
+      <header className="border-b border-slate-200">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <Link href="/" className="text-xl font-bold tracking-tight text-blue-700">
+            PesaZetu
+          </Link>
+          <nav className="flex items-center gap-6 text-sm font-medium text-slate-700">
+            <a href="#purpose">Purpose</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <Link href="/privacy" className="hover:text-blue-700">
+              Privacy Policy
+            </Link>
+          </nav>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </header>
+
+      <section id="purpose" className="mx-auto max-w-6xl px-6 py-16">
+        <p className="text-sm font-semibold uppercase tracking-wide text-orange-600">
+          Offline-First • Made for Kenya
+        </p>
+        <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+          PesaZetu
+        </h1>
+        <p className="mt-4 max-w-3xl text-lg text-slate-600">
+          PesaZetu is a personal and household money manager mobile application. It
+          helps individuals, couples, and micro-businesses track expenses, manage
+          My, Spouse, and Shared wallets, set budgets and savings targets, track
+          debts and assets, review M-Pesa and bank SMS prompts, and sync records
+          offline-first.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-4">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#pricing"
+            className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+            View Plans
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/privacy"
+            className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
           >
-            Documentation
-          </a>
+            Read Privacy Policy
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="features" className="border-t border-slate-200 bg-slate-50 py-16">
+        <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="font-semibold text-slate-900">Household Wallet Sync</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Separate personal and shared balances with creator attribution and an
+              offline queue that syncs when connectivity returns.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="font-semibold text-slate-900">M-Pesa & Bank Prompts</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Turn incoming transaction alerts into categorized records with user
+              confirmation before saving.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <h2 className="font-semibold text-slate-900">Backups & Security</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Export CSV/JSON snapshots, back up to Google Drive when enabled, and
+              protect access with passcode or biometric lock.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="text-2xl font-bold">Plans (Google Play)</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {PLANS.map((plan) => (
+            <div
+              key={plan.name}
+              className="flex flex-col rounded-xl border border-slate-200 p-6"
+            >
+              <h3 className="text-lg font-bold">{plan.name}</h3>
+              <p className="mt-1 text-2xl font-extrabold text-blue-700">
+                {plan.price}
+              </p>
+              <p className="text-xs text-slate-500">{plan.note}</p>
+              <ul className="mt-4 space-y-2 text-sm text-slate-700">
+                {plan.features.map((item) => (
+                  <li key={item}>• {item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
+          <span>© {new Date().getFullYear()} PesaZetu</span>
+          <Link href="/privacy" className="underline hover:text-slate-800">
+            Privacy Policy
+          </Link>
+        </div>
+      </footer>
+    </main>
   );
 }
