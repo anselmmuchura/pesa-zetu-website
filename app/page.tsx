@@ -139,7 +139,7 @@ export default function HomePage() {
 
       <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6">
-          <span>© {new Date().getFullYear()} PesaZetu</span>
+          <span>© 2026 PesaZetu</span>
           <Link href="/privacy" className="underline hover:text-slate-800">
             Privacy Policy
           </Link>

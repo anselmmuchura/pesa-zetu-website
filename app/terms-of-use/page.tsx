@@ -203,7 +203,7 @@ export default function TermsPage() {
 
       <footer className="border-t border-slate-200 bg-white py-8 text-sm text-slate-500">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6">
-          <span>© {new Date().getFullYear()} PesaZetu</span>
+          <span>© 2026 PesaZetu</span>
           <div className="flex gap-6">
             <Link href="/privacy" className="hover:text-slate-900">
               Privacy Policy
