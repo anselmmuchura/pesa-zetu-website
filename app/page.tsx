@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 interface Plan {
   name: string;
@@ -80,36 +79,15 @@ const SCREENS = [
   },
 ];
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    code?: string;
-    error?: string;
-    error_description?: string;
-    auth_error?: string;
-    message?: string;
-  }>;
-}) {
-  const params = await searchParams;
-
-  // Guard against Supabase redirects that land on /?code=... instead of /auth/callback
-  if (params.code) {
-    const qs = new URLSearchParams({ code: params.code });
-    if (params.error) qs.set("error", params.error);
-    if (params.error_description) {
-      qs.set("error_description", params.error_description);
-    }
-    redirect(`/auth/callback?${qs.toString()}`);
-  }
-
-  const authNotice = params.message || (params.auth_error ? "Sign-in could not be completed." : null);
-
+export default function HomePage() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-blue-700">
+          <Link
+            href="/"
+            className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-blue-700"
+          >
             <span className="inline-block h-3 w-3 rounded-full bg-orange-500" />
             PesaZetu
           </Link>
@@ -133,13 +111,10 @@ export default async function HomePage({
         </div>
       </header>
 
-      {authNotice && (
-        <div className="border-b border-orange-200 bg-orange-50 px-6 py-3 text-center text-sm text-orange-900">
-          {authNotice}
-        </div>
-      )}
-
-      <section id="purpose" className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-12 lg:items-center">
+      <section
+        id="purpose"
+        className="mx-auto grid max-w-6xl gap-10 px-6 py-16 lg:grid-cols-12 lg:items-center"
+      >
         <div className="lg:col-span-7">
           <p className="text-xs font-bold uppercase tracking-widest text-orange-600">
             Offline-First • Kenya Household Money Manager
@@ -202,11 +177,17 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section id="screens" className="border-t border-slate-200 bg-slate-50 py-16">
+      <section
+        id="screens"
+        className="border-t border-slate-200 bg-slate-50 py-16"
+      >
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="text-2xl font-bold text-slate-900">App Screenshots & Workflows</h2>
+          <h2 className="text-2xl font-bold text-slate-900">
+            App Screenshots & Workflows
+          </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Designed for students, couples, families, and micro-businesses across Kenya.
+            Designed for students, couples, families, and micro-businesses across
+            Kenya.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SCREENS.map((screen) => (
@@ -217,8 +198,12 @@ export default async function HomePage({
                 <span className="inline-block rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold text-orange-700">
                   {screen.tag}
                 </span>
-                <h3 className="mt-3 text-base font-bold text-slate-900">{screen.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{screen.summary}</p>
+                <h3 className="mt-3 text-base font-bold text-slate-900">
+                  {screen.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {screen.summary}
+                </p>
               </div>
             ))}
           </div>
@@ -226,9 +211,12 @@ export default async function HomePage({
       </section>
 
       <section id="pricing" className="mx-auto max-w-6xl px-6 py-16">
-        <h2 className="text-2xl font-bold text-slate-900">Simple One-Time Google Play Plans</h2>
+        <h2 className="text-2xl font-bold text-slate-900">
+          Simple One-Time Google Play Plans
+        </h2>
         <p className="mt-2 text-sm text-slate-600">
-          Paid tiers are one-time Google Play purchases—not recurring subscriptions.
+          Paid tiers are one-time Google Play purchases—not recurring
+          subscriptions.
         </p>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {PLANS.map((plan) => (
@@ -241,9 +229,15 @@ export default async function HomePage({
               }`}
             >
               <div>
-                <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
-                <p className="mt-2 text-3xl font-extrabold text-blue-700">{plan.price}</p>
-                <p className="mt-1 text-xs font-medium text-slate-500">{plan.badge}</p>
+                <h3 className="text-lg font-bold text-slate-900">
+                  {plan.name}
+                </h3>
+                <p className="mt-2 text-3xl font-extrabold text-blue-700">
+                  {plan.price}
+                </p>
+                <p className="mt-1 text-xs font-medium text-slate-500">
+                  {plan.badge}
+                </p>
                 <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
                   {plan.features.map((item) => (
                     <li key={item}>• {item}</li>
