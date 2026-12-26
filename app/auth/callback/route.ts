@@ -4,7 +4,6 @@ import { cookies } from "next/headers";
 
 function safeNextPath(nextParam: string | null): string {
   if (!nextParam) return "/";
-  // Prevent open redirects
   if (nextParam.startsWith("/") && !nextParam.startsWith("//")) {
     return nextParam;
   }
@@ -19,11 +18,11 @@ export async function GET(request: NextRequest) {
   const next = safeNextPath(searchParams.get("next"));
 
   if (error) {
-    const loginUrl = new URL("/?auth_error=1", origin);
+    const failUrl = new URL("/?auth_error=1", origin);
     if (errorDescription) {
-      loginUrl.searchParams.set("message", errorDescription);
+      failUrl.searchParams.set("message", errorDescription);
     }
-    return NextResponse.redirect(loginUrl);
+    return NextResponse.redirect(failUrl);
   }
 
   const cookieStore = await cookies();
@@ -52,6 +51,7 @@ export async function GET(request: NextRequest) {
 
     if (exchangeError) {
       const failUrl = new URL("/?auth_error=exchange_failed", origin);
+      failUrl.searchParams.set("message", exchangeError.message);
       return NextResponse.redirect(failUrl);
     }
   }
